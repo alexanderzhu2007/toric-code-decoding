@@ -5,7 +5,7 @@ import numpy as np
 from scipy.sparse import bmat, eye
 from pymatching import Matching
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "Project 1 - Toric-code decoding"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "01-toric-code"))
 from toric import Torus
 from exact import labels
 

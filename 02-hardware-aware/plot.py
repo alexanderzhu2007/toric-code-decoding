@@ -1,5 +1,7 @@
 """Rebuild summary and plots from paired counts without rerunning Monte Carlo."""
 import csv
+from pathlib import Path
+
 import numpy as np
 from scipy.stats import t
 import matplotlib
@@ -7,11 +9,12 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from simulate import MAPS, PERMS, SHOTS, ALPHAS
 
+BASE_DIR = Path(__file__).resolve().parent
 blue, red = '#13638d', '#bd4826'
 
 
 def load():
-    d = np.genfromtxt('instances.csv', names=True, delimiter=',')
+    d = np.genfromtxt(BASE_DIR / 'data' / 'instances.csv', names=True, delimiter=',')
     shape = (MAPS, PERMS, len(ALPHAS))
     idx = np.indices(shape)
     for key, expected in zip(('map','perm','alpha','shots'), (*idx[:2], ALPHAS[idx[2]], SHOTS)):
@@ -62,7 +65,7 @@ def figure(title):
 
 def main():
     data = load()
-    with open('summary.csv','w',newline='') as out:
+    with open(BASE_DIR / 'data' / 'summary.csv','w',newline='') as out:
         writer = csv.writer(out)
         writer.writerow(['alpha','metric','mean','lower95','upper95'])
         for key, values in data.items():
@@ -79,7 +82,7 @@ def main():
     right.axhline(0, color='black', lw=.9)
     for ax in (left,right):
         ax.legend(frameon=False, fontsize=9, loc='upper left')
-    fig.savefig('comparison.png',dpi=180)
+    fig.savefig(BASE_DIR / 'figures' / 'comparison.png',dpi=180)
 
     fig, (left,right) = figure('Decoder choice and variation between hardware maps')
     draw(left, data['gap'], 'Interpolated rates',red)
@@ -94,7 +97,7 @@ def main():
     right.legend(frameon=False, fontsize=9, loc='upper left')
     for ax in (left,right):
         ax.axhline(0, color='black', lw=.9)
-    fig.savefig('variation.png',dpi=180)
+    fig.savefig(BASE_DIR / 'figures' / 'variation.png',dpi=180)
 
     fig, axes = figure('Where does the advantage over uniform decoding disappear?')
     for ax, key, name, color in zip(axes, ('mw_delta','ml_delta'), ('MWPM','Logical MAP'), (blue,red)):
@@ -109,7 +112,7 @@ def main():
     axes[1].sharey(axes[0])
     axes[0].set_ylim(-3.5, 11.5)
     fig.texts[-1].set_text('Each coloured dot represents one map and shuffle. Black points show means with pointwise 95% intervals across maps.')
-    fig.savefig('crossover.png',dpi=180)
+    fig.savefig(BASE_DIR / 'figures' / 'crossover.png',dpi=180)
 
 
 if __name__ == '__main__':

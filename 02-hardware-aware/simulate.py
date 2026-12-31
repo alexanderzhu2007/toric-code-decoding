@@ -1,8 +1,11 @@
 """Run from this directory with ../.venv/bin/python simulate.py."""
 import csv
+from pathlib import Path
+
 import numpy as np
 from decoders import sample, matching, logical
 
+BASE_DIR = Path(__file__).resolve().parent
 SEED = 314159
 MAPS, PERMS, SHOTS = 40, 4, 25000
 ALPHAS = np.linspace(0, 1, 11)
@@ -23,7 +26,7 @@ def counts(a, b):
 
 
 def main():
-    with open('instances.csv', 'w', newline='') as out:
+    with open(BASE_DIR / 'data' / 'instances.csv', 'w', newline='') as out:
         writer = csv.writer(out)
         writer.writerow(['map', 'perm', 'alpha', 'shots'] + [
             pair + '_' + key for pair in ('mw_uniform', 'ml_uniform', 'ml_mw', 'uniform_ml_mw')

@@ -1,10 +1,13 @@
 """Exact L=3 comparison under independent bit flips and perfect checks."""
 import csv
 from fractions import Fraction
+from pathlib import Path
 
 import numpy as np
 
 from toric import Torus
+
+BASE_DIR = Path(__file__).resolve().parent
 
 
 def labels(torus, chains):
@@ -45,7 +48,7 @@ def compare(counts, chosen, p):
 
 def main():
     counts, chosen = enumerate_classes()
-    with open('exact.csv', 'w', newline='') as out:
+    with open(BASE_DIR / 'data' / 'exact.csv', 'w', newline='') as out:
         table = csv.writer(out)
         table.writerow(['p', 'matching_failure', 'optimal_failure',
                         'gain_percentage_points', 'strictly_suboptimal_syndromes'])

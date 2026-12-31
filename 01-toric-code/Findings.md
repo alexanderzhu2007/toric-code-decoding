@@ -23,9 +23,9 @@ Each weight-4 pattern is one ninth as probable as a given weight-3 pattern. Toge
 
 ## Why enumerate?
 
-The [simulation](results.csv) uses 10,000 trials per point. For L = 3 at p = 0.10 it gives 22.43% failure with a pointwise 95% Wilson interval of 21.62–23.26%. That interval easily contains both [exact rates](exact.csv). The exact calculation resolves a small difference that separate noisy estimates could obscure.
+The [simulation](data/results.csv) uses 10,000 trials per point. For L = 3 at p = 0.10 it gives 22.43% failure with a pointwise 95% Wilson interval of 21.62–23.26%. That interval easily contains both [exact rates](data/exact.csv). The exact calculation resolves a small difference that separate noisy estimates could obscure.
 
-![Finite-size comparison](comparison.png)
+![Finite-size comparison](figures/comparison.png)
 
 Across six sizes the simulated curves cross near 10% physical noise. This finite-size observation does not establish a precise asymptotic threshold. The exact decoder comparison applies only to L = 3, independent bit flips and perfect checks. It gives no estimate of the advantage at larger distances or under faulty measurements.
 

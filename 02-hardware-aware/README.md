@@ -3,17 +3,17 @@
 Run these commands from this folder in the existing Project 1 environment.
 For a fresh copy, first create a virtual environment from this folder with
 `python3 -m venv ../.venv` and run
-`../.venv/bin/python -m pip install -r "../Project 1 - Toric-code decoding/requirements.txt"`.
+`../.venv/bin/python -m pip install -r ../requirements.txt`.
 
 ```sh
-../.venv/bin/python -m unittest -v
+../.venv/bin/python -m unittest discover -s tests -v
 ../.venv/bin/python simulate.py
 ../.venv/bin/python plot.py
 ```
 
-The simulation overwrites instances.csv. Plotting reads it and replaces summary.csv
+The simulation overwrites data/instances.csv. Plotting reads it and replaces data/summary.csv
 and the three PNGs. Keep simulate.py settings consistent when regenerating plots.
-The files toric.py and exact.py in the sibling folder `Project 1 - Toric-code decoding` provide Project 1's geometry and seam labels.
+The files toric.py and exact.py in the sibling folder `01-toric-code` provide Project 1's geometry and seam labels.
 
 ## Design
 
@@ -51,14 +51,14 @@ check count and this implementation fixes L=3 and T=2.
 
 ## Reading the outputs
 
-- comparison.png shows rates and paired changes from each algorithm's uniform baseline.
-- variation.png compares the algorithms directly and shows map-to-map variation.
-- crossover.png shows individual map-shuffle pairs with horizontal offsets for visibility.
-- instances.csv records paired counts. For each prefix, a_only and b_only count
+- figures/comparison.png shows rates and paired changes from each algorithm's uniform baseline.
+- figures/variation.png compares the algorithms directly and shows map-to-map variation.
+- figures/crossover.png shows individual map-shuffle pairs with horizontal offsets for visibility.
+- data/instances.csv records paired counts. For each prefix, a_only and b_only count
   failures unique to the first and second decoder. both counts joint failures.
   mw_uniform and ml_uniform compare against each algorithm's own uniform version.
   ml_mw compares MAP against MWPM and uniform_ml_mw does so at uniform rates.
-- summary.csv reports failure rates in percent (mw, ml and their uniform versions)
+- data/summary.csv reports failure rates in percent (mw, ml and their uniform versions)
   and paired differences in percentage points (delta, gap and uniform_gap).
   Negative changes favour the first decoder. Average over shuffles inside each map,
   then use a two-sided Student t interval on 40 independent map means. These

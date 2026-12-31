@@ -1,5 +1,7 @@
 """Reproduce the finite-size comparison with independent samples at each point."""
 import csv
+from pathlib import Path
+
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -7,13 +9,14 @@ import matplotlib.pyplot as plt
 from scipy.stats import binomtest
 from toric import Torus
 
+BASE_DIR = Path(__file__).resolve().parent
 SHOTS = 10000
 SEED = 20261226
 
 
 def main():
     fig, ax = plt.subplots(figsize=(8, 5), layout='constrained')
-    with open('results.csv', 'w', newline='') as out:
+    with open(BASE_DIR / 'data' / 'results.csv', 'w', newline='') as out:
         table = csv.writer(out)
         table.writerow(['L', 'p', 'shots', 'failures', 'rate', 'lower95', 'upper95'])
         for L in (3, 5, 7, 9, 11, 13):
@@ -35,7 +38,7 @@ def main():
            title='Toric code with perfect checks and minimum-weight matching')
     ax.grid(alpha=.2)
     ax.legend(ncol=2, frameon=False)
-    fig.savefig('comparison.png', dpi=160)
+    fig.savefig(BASE_DIR / 'figures' / 'comparison.png', dpi=160)
 
 
 if __name__ == '__main__':
