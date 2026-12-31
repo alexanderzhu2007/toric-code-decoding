@@ -1,0 +1,17 @@
+.venv*/
+__pycache__/
+*.log
+.cache/
+
+# macOS
+.DS_Store
+
+# Archives
+*.zip
+
+# Personal application documents
+/Europe-summer-2027.md
+/Summer-2027-*.md
+
+# Temporary files
+tmp/
